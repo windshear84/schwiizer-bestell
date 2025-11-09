@@ -10,7 +10,20 @@ import { Textarea } from "../components/ui/textarea";
 // ------------------------------------------------------------
 // Data model (easy to extend; prices in CHF)
 // ------------------------------------------------------------
-const CATEGORIES = [
+type Item = {
+  id: string;
+  label: string;
+  price?: number;
+  allowHalf?: boolean; // optional (nur Menüs haben ½-Portion)
+};
+
+type Category = {
+  id: string;
+  title: string;
+  items: Item[];
+};
+
+const CATEGORIES: Category[] = [
   {
     id: "menu",
     title: "Menü",
@@ -42,8 +55,7 @@ const CATEGORIES = [
       { id: "kirschtorte", label: "Zuger Kirschtorte", price: 7 },
     ],
   },
-] as const;
-
+];
 // ------------------------------------------------------------
 // Helpers
 // ------------------------------------------------------------
